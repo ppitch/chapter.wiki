@@ -79,3 +79,27 @@
         if type(e) is CreateError:
             print "Create Error"
 
+## with 문
+    ------------------------------- 일반적인 파일 write 예 ------------------------------------
+    try:
+        f = open("./foo.txt", "a")
+        f.write("Debugging\n")
+        f.write("Done\n")
+    
+    except IOError as e :
+        print "IOError"
+    finally:
+        f.close()
+        
+    ---------------------------------with문 파일 write 예 ------------------------------------
+    try:
+        with open("./foo.txt", "a") as f: #---> with문은 finally문의 close 역할까지 포함되어 있다.
+            f.write("Debugging\n")
+            f.write("Done\n")
+    
+        import threading
+        lock = threading.Lock()
+        with lock:
+            print "Lock"
+    except IOError as e :
+        print "IOError"

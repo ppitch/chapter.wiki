@@ -43,4 +43,39 @@
         print "Test While"+str(i)
         i += 1 ---> * 파이썬에는 i++ 또는 i--의 증감 및 감산 연산자가 없다.
 
+## 예외 처리
+    --- 에러별 예외 처리 예제 ---
+    try:
+        # IOError #
+        f = open("foo")
+    
+        # TypeError #
+        a = "aaa"
+        b = 1
+        c = a + b 
+    
+        # Name Error
+        name = "Test Name Error"
+        print names
+    except IOError as e:
+        print "IO Error"
+    except TypeError as e:
+        print "Type Error"
+    except NameError as e:
+        print "Name Error"
+    finally:
+        f.close() # 결과 상관없이 실행
+
+    --- 에러 재정의 ---
+    class CreateError(IOError):
+        print "New Error Create Method"
+    
+    def error1():
+        raise CreateError("IO Error")
+
+    try:
+        error1()
+    except IOError as e:
+        if type(e) is CreateError:
+            print "Create Error"
 

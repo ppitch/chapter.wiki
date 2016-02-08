@@ -44,3 +44,34 @@
     square(a)
     print a #---> [1, 4, 9, 16, 25]로 출력 및 a 변수값 변경이 됨
 
+## 유효 범위
+함수내에서 지역변수가 아닌 전역변수를 선언하여 사용할 경우 global을 선언해서 사용한다.
+
+    a = 1
+    b = 100
+    def foo():
+        global a #---> 전역변수 선언
+        a = 10
+        b = 999
+
+    foo()
+    print a #---> 10으로 변경되어 출력
+    print b #---> 100으로 출력
+
+파이썬에서는 함수내 함수를 선언할 수 있는 중첩 함수를 허용한다.
+  
+    def countdown(start):
+        n = [] #---> 파이썬 2에서는 중첩함수내에 동일한 변수명이 있을 경우 동작 X 대신 리스트 또는 사전에 넣고 실행 가능.
+        n.append(start)
+        def display():
+            print('T-minus %d' % n[0])
+        def decrement():
+            #nonlocal n ---> 파이썬 3에서는 nonlocal을 사용하여 상위 함수의 변수를 동일하게 사용하도록 선언 가능하다.
+            n[0] -= 1
+        while n[0] > 0: #---> while문으로 내부 함수인 display, decrement 함수 반복 호출
+            display()
+            decrement()
+
+    countdown(12)
+
+## 
